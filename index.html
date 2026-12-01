@@ -5,14 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Dulce Studio · 아둘체스튜디오</title>
 <meta name="description" content="A Dulce Studio(아둘체스튜디오)는 모바일 앱과 게임을 만드는 1인 스튜디오입니다.">
+<!-- 로고: studio/brand (2026-12-01 시안 A "글자 타일")에서 복사 -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/mark-dark-32.png">
+<link rel="apple-touch-icon" href="brand/mark-dark-192.png">
+<meta property="og:title" content="A Dulce Studio · 아둘체스튜디오">
+<meta property="og:description" content="모바일 앱과 게임을 만드는 1인 스튜디오 · An independent studio making mobile apps and games.">
+<meta property="og:image" content="https://hankhil429-byte.github.io/brand/icon-dark-512.png">
+<meta name="theme-color" content="#F5F4F1">
 <style>
   :root {
-    --bg: #fbf6ef;
-    --card: #ffffff;
-    --ink: #2b2522;
-    --muted: #7a6f68;
-    --accent: #e07a5f;
-    --line: #eee3d8;
+    --bg: #F5F4F1;
+    --card: #FFFFFF;
+    --ink: #18181B;
+    --muted: #55555E;
+    --accent: #2B59C3;
+    --line: #E4E2DC;
   }
   * { box-sizing: border-box; }
   body {
@@ -22,8 +30,9 @@
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
     line-height: 1.6;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 48px; }
-  header h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 48px; }
+  header .logo { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 0 8px -12px; }
+  header h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   header .ko { color: var(--muted); margin: 0 0 24px; }
   header p.lead { font-size: 1.05rem; margin: 0; }
   header p.lead-en { color: var(--muted); margin: 4px 0 0; font-size: 0.95rem; }
@@ -39,7 +48,6 @@
   .app p { margin: 0; color: var(--muted); font-size: 0.95rem; }
   .app a { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 600; text-decoration: none; }
   .app a:hover { text-decoration: underline; }
-  .tag { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
   dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; }
   dt { color: var(--muted); }
   dd { margin: 0; }
@@ -50,6 +58,7 @@
 <body>
 <div class="wrap">
   <header>
+    <img class="logo" src="brand/lockup-light-1200x320.png" width="1200" height="320" alt="adulcestudio">
     <h1>A Dulce Studio</h1>
     <p class="ko">아둘체스튜디오</p>
     <p class="lead">일상을 조금씩 낫게 만드는 모바일 앱과 게임을 만듭니다.</p>
@@ -59,20 +68,23 @@
   <h2>Apps · 앱</h2>
 
   <div class="app">
-    <h3>Daily 1% – Habit Tracker</h3>
-    <p>매일 1%씩 나아지는 습관 트래커. A simple habit tracker for getting 1% better every day.</p>
-    <a href="https://play.google.com/store/apps/details?id=com.adulcestudio.daily1percent">Google Play →</a>
+    <h3>등대지기: 방치형 타워 디펜스 · Lighthouse: Idle Tower Defense</h3>
+    <p>회전하는 등대 빛으로 밤바다 괴물을 막는 도트 방치형 디펜스 게임. A pixel-art idle defense game: guard the night sea with a rotating lighthouse beam.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.adulcestudio.lighthouse">Google Play →</a>
   </div>
 
   <div class="app">
-    <h3>등대지기 <span class="tag">Coming soon</span></h3>
-    <p>밤바다의 등대를 지키는 방치형 디펜스 게임. An idle defense game about guarding a lighthouse at night.</p>
+    <h3>Daily 1% – Habit Tracker</h3>
+    <p>매일 1%씩 나아지는 습관 트래커. A simple habit tracker for getting 1% better every day.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.adulcestudio.daily1percent">Google Play →</a>
   </div>
 
   <h2>Contact · 문의</h2>
   <dl>
     <dt>Email</dt>
     <dd><a href="mailto:adulcestudio@gmail.com">adulcestudio@gmail.com</a></dd>
+    <dt>YouTube</dt>
+    <dd><a href="https://www.youtube.com/@adulcestudio">@adulcestudio</a></dd>
     <dt>상호</dt>
     <dd>아둘체스튜디오 (A Dulce Studio)</dd>
     <dt>대표자</dt>
