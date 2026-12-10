@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Dulce Studio · Links</title>
 <meta name="description" content="A Dulce Studio(아둘체스튜디오)의 앱과 게임 — Google Play, App Store, YouTube, Instagram, TikTok.">
-<!-- 로고: studio/brand/png/lockup-light-1200x320.png (2026-12-01), 사이트 /brand/에 있는 복사본을 쓴다 -->
-<!-- 바깥 글꼴·추적 스크립트·쿠키 없음. 아래 스크립트는 주소의 from 값만 읽어 스토어 단추 주소에 출처를 붙인다. -->
+<!-- 만든 도구: studio tools/site/links-build.mjs (studio 41단계, 2026-12-10) — 손으로 고치지 않는다. 카드 내용은 studio tools/ids.json(apps[].card, company.featuredGame). -->
+<!-- 로고: studio/brand/png/lockup-light-1200x320.png (2026-12-01), 사이트 /brand/의 복사본. 앱 아이콘: 각 앱 저장소의 스토어 아이콘 복사본(icons/). -->
+<!-- 바깥 글꼴·그림·추적 스크립트·쿠키 없음. 아래 스크립트는 주소의 from·lang 값만 읽어 스토어 단추 주소와 글의 언어를 바꾼다. -->
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../brand/mark-dark-32.png">
 <link rel="apple-touch-icon" href="../brand/mark-dark-192.png">
@@ -15,51 +16,39 @@
 <meta property="og:image" content="https://hankhil429-byte.github.io/brand/icon-dark-512.png">
 <meta name="theme-color" content="#F5F4F1">
 <style>
-  :root {
-    --bg: #F5F4F1;
-    --card: #FFFFFF;
-    --ink: #18181B;
-    --muted: #55555E;
-    --accent: #2B59C3;
-    --line: #E4E2DC;
-  }
+  :root { --bg: #F5F4F1; --card: #FFFFFF; --ink: #18181B; --muted: #55555E; --accent: #2B59C3; --line: #E4E2DC; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
-    line-height: 1.5;
-  }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif; }
   .wrap { max-width: 480px; margin: 0 auto; padding: 32px 16px 40px; }
-  header { text-align: center; margin-bottom: 24px; }
+  header { text-align: center; margin-bottom: 20px; }
   header .logo { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto 4px; }
   header h1 { font-size: 1.25rem; margin: 0 0 4px; letter-spacing: -0.01em; }
   header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  .app {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 16px; margin-bottom: 12px;
-  }
+  .app { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .app .head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .app .icon { flex: 0 0 auto; border-radius: 22%; border: 1px solid var(--line); }
   .app h2 { margin: 0 0 2px; font-size: 1.05rem; }
-  .app p { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; }
+  .app p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  .app p.region { margin-top: 2px; font-size: 0.8rem; }
+  .app.big { padding: 20px 18px; border: 2px solid var(--ink); }
+  .app.big h2 { font-size: 1.3rem; }
+  .app.big p { font-size: 0.98rem; }
+  .app.big .btn { min-height: 52px; font-size: 1.02rem; }
+  .eyebrow { margin: 0 0 10px !important; color: var(--accent) !important; font-size: 0.78rem !important; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  h3.group { margin: 24px 4px 8px; font-size: 0.85rem; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; }
   .btns { display: flex; gap: 8px; }
-  .btn {
-    flex: 1 1 0; display: flex; align-items: center; justify-content: center;
-    min-height: 48px; padding: 0 12px; border-radius: 12px;
-    background: var(--ink); color: #FFFFFF; font-weight: 600; font-size: 0.95rem;
-    text-decoration: none; -webkit-tap-highlight-color: transparent;
-  }
+  .btn { flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px; border-radius: 12px;
+    background: var(--ink); color: #FFFFFF; font-weight: 600; font-size: 0.95rem; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   .btn:active { opacity: 0.85; }
-  .btn:focus-visible, .social a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .btn:focus-visible, .social a:focus-visible, footer a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .social { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
-  .social a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
-    border: 1px solid var(--line); border-radius: 999px; background: var(--card);
-    color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 600;
-  }
+  .social a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 600; }
   footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 0.8rem; }
   footer a { color: var(--muted); }
+  footer .lang { display: inline-block; margin-bottom: 8px; padding: 10px 8px; font-size: 0.88rem; }
 </style>
 </head>
 <body>
@@ -67,40 +56,67 @@
   <header>
     <img class="logo" src="../brand/lockup-light-1200x320.png" width="1200" height="320" alt="adulcestudio">
     <h1>A Dulce Studio</h1>
-    <p id="tagline">인디 앱·게임 스튜디오 — 아래에서 받아 보세요</p>
+    <p data-en="Indie app &amp; game studio — get our apps below">인디 앱·게임 스튜디오 — 아래에서 받아 보세요</p>
   </header>
 
   <main>
-    <section class="app">
-      <h2>등대지기</h2>
-      <p>밤바다 등대를 지키는 방치형 타워 디펜스</p>
+    <section class="app big">
+      <p class="eyebrow" data-en="Featured game">지금 미는 게임</p>
+      <div class="head">
+        <img class="icon" src="icons/lighthouse.png" width="72" height="72" alt="">
+        <div>
+          <h2 data-en="Lighthouse">등대지기</h2>
+          <p data-en="Spin the lighthouse beam to stop sea monsters. A one-hand pixel idle TD.">밤바다 등대를 지키는 방치형 타워 디펜스</p>
+        </div>
+      </div>
       <div class="btns">
         <a class="btn" data-store="play" href="https://play.google.com/store/apps/details?id=com.adulcestudio.lighthouse">Google Play</a>
       </div>
     </section>
 
+    <h3 class="group" data-en="Games">게임</h3>
+
     <section class="app">
-      <h2>건물 부수기</h2>
-      <p>건물을 층층이 베어 부수며 올라가는 방치형 액션 RPG</p>
+      <div class="head">
+        <img class="icon" src="icons/buildingslasher.png" width="52" height="52" alt="">
+        <div>
+          <h2 lang="ko">건물 부수기</h2>
+          <p lang="ko">건물을 층층이 베어 부수며 올라가는 방치형 액션 RPG</p>
+          <p class="region" data-only="en" hidden>Korean only · Google Play Korea</p>
+        </div>
+      </div>
       <div class="btns">
         <a class="btn" data-store="play" href="https://play.google.com/store/apps/details?id=com.adulcestudio.buildingslasher">Google Play</a>
       </div>
     </section>
 
+    <h3 class="group" data-en="Apps">앱</h3>
+
     <section class="app">
-      <h2>ScoreStand</h2>
-      <p>밴드를 위한 악보 보기 앱</p>
+      <div class="head">
+        <img class="icon" src="icons/daily1percent.png" width="52" height="52" alt="">
+        <div>
+          <h2 data-en="Daily 1%">Daily 1%</h2>
+          <p data-en="Get 1% better each day, end the year 37x ahead.">하루 1%가 복리로 쌓이는 습관 트래커</p>
+        </div>
+      </div>
       <div class="btns">
-        <a class="btn" data-store="appstore" href="https://apps.apple.com/kr/app/id6829684064">App Store</a>
+        <a class="btn" data-store="play" href="https://play.google.com/store/apps/details?id=com.adulcestudio.daily1percent">Google Play</a>
+        <a class="btn" data-store="appstore" href="https://apps.apple.com/app/id6760634167">App Store</a>
       </div>
     </section>
 
     <section class="app">
-      <h2>Daily 1%</h2>
-      <p>하루 1%가 복리로 쌓이는 습관 트래커</p>
+      <div class="head">
+        <img class="icon" src="icons/score.png" width="52" height="52" alt="">
+        <div>
+          <h2 data-en="ScoreStand">ScoreStand</h2>
+          <p data-en="Sheet music reader: split combined PDFs into songs &amp; a setlist, then transpose.">밴드를 위한 악보 보기 앱</p>
+          <p class="region" data-only="en" hidden>App Store Korea</p>
+        </div>
+      </div>
       <div class="btns">
-        <a class="btn" data-store="play" href="https://play.google.com/store/apps/details?id=com.adulcestudio.daily1percent">Google Play</a>
-        <a class="btn" data-store="appstore" href="https://apps.apple.com/app/id6760634167">App Store</a>
+        <a class="btn" data-store="appstore" href="https://apps.apple.com/kr/app/id6829684064">App Store</a>
       </div>
     </section>
   </main>
@@ -111,39 +127,35 @@
     <a href="https://www.tiktok.com/@adulcestudio">TikTok</a>
   </nav>
 
-  <footer>© 2026 A Dulce Studio · <a href="../">hankhil429-byte.github.io</a></footer>
+  <footer><a class="lang" id="lang-switch" href="?lang=en">English</a><br>© 2026 A Dulce Studio · <a href="../">hankhil429-byte.github.io</a></footer>
 </div>
 <script>
 (function () {
-  // 채널 추적: ?from=<값>을 허용 목록으로만 걸러 스토어 단추 주소에 붙인다.
-  // 스크립트가 꺼져 있으면 단추는 위 href(기본 스토어 주소) 그대로 열린다.
-  var ALLOWED = ["instagram", "tiktok", "youtube", "site"];
-  var from = "site";
-  try {
-    var m = /[?&]from=([^&#]*)/.exec(window.location.search);
-    var v = m ? decodeURIComponent(m[1].replace(/\+/g, " ")).toLowerCase() : "";
-    if (ALLOWED.indexOf(v) !== -1) from = v;
-  } catch (e) { from = "site"; }
-
-  var playRef = "&referrer=" + encodeURIComponent(
-    "utm_source=" + from + "&utm_medium=social&utm_campaign=profile");
+  // 채널: ?from=<값>을 허용 목록으로만 걸러 스토어 단추 주소에 붙인다. 스크립트가 꺼져 있으면 단추는 위 href 그대로 열린다.
+  var ALLOWED = ["instagram","tiktok","youtube","site"];
+  var PT = "";
+  var q = window.location.search;
+  var get = function (k) { try { var m = new RegExp("[?&]" + k + "=([^&#]*)").exec(q); return m ? decodeURIComponent(m[1].replace(/\+/g, " ")).toLowerCase() : ""; } catch (e) { return ""; } };
+  var from = ALLOWED.indexOf(get("from")) !== -1 ? get("from") : "site";
   var links = document.querySelectorAll("a[data-store]");
   for (var i = 0; i < links.length; i++) {
-    var a = links[i];
-    var base = a.getAttribute("href");
-    if (a.getAttribute("data-store") === "play") {
-      a.setAttribute("href", base + playRef);
-    } else if (a.getAttribute("data-store") === "appstore") {
-      a.setAttribute("href", base + (base.indexOf("?") === -1 ? "?" : "&") + "ct=" + from);
-    }
+    var a = links[i], base = a.getAttribute("href");
+    if (a.getAttribute("data-store") === "play") a.setAttribute("href", base + "&referrer=" + encodeURIComponent("utm_source=" + from + "&utm_medium=social&utm_campaign=profile"));
+    else if (a.getAttribute("data-store") === "appstore") a.setAttribute("href", base + (base.indexOf("?") === -1 ? "?" : "&") + (PT ? "pt=" + encodeURIComponent(PT) + "&" : "") + "ct=" + from + "&mt=8");
   }
-
-  // 영어 기기면 한 줄 소개만 영어로(앱 이름·한 줄은 지금 한국어 하나).
-  var lang = (navigator.language || "ko").toLowerCase();
-  if (lang.indexOf("ko") !== 0) {
+  // 언어: ?lang=ko|en, 없으면 기기 언어(ko로 시작하면 한국어, 아니면 영어).
+  var lang = get("lang");
+  if (lang !== "ko" && lang !== "en") lang = (navigator.language || "ko").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
+  var sw = document.getElementById("lang-switch");
+  var keep = from !== "site" ? "&from=" + from : "";
+  if (lang === "en") {
     document.documentElement.setAttribute("lang", "en");
-    document.getElementById("tagline").textContent = "Indie app & game studio — get our apps below";
-  }
+    var t = document.querySelectorAll("[data-en]");
+    for (var j = 0; j < t.length; j++) t[j].textContent = t[j].getAttribute("data-en");
+    var only = document.querySelectorAll('[data-only="en"]');
+    for (var k = 0; k < only.length; k++) only[k].hidden = false;
+    sw.textContent = "한국어"; sw.setAttribute("lang", "ko"); sw.setAttribute("href", "?lang=ko" + keep);
+  } else { sw.setAttribute("lang", "en"); sw.setAttribute("href", "?lang=en" + keep); }
 })();
 </script>
 </body>
